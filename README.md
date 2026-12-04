@@ -1,39 +1,50 @@
-# Chemistry Lab – Automated Review Website (Pilot)
+# Kinematics of Machines Lab – Experiment Development and Review Website
 
-This pilot uses one GitHub repository per lab and one folder per experiment.
+This repository hosts the experiment development and review website for the Kinematics of Machines Virtual Lab.
 
-## Structure
-- `index.html`, `style.css`, `script.js`: reusable lab review website.
-- `config.json`: lab metadata and experiment registry.
-- `experiments/<experiment-id>/`: individual experiment content.
-- `.github/workflows/deploy.yml`: pull-request validation and GitHub Pages deployment.
-- `validate.py`: required-file and quiz JSON validation.
+It uses one GitHub repository for the entire lab and one folder for each experiment.
 
-## Local preview
-Run a local static server from this directory, for example:
+## Repository Structure
+
+- `index.html`, `style.css`, `script.js` – reusable lab review website.
+- `config.json` – lab information and experiment registry.
+- `experiments/<experiment-id>/` – individual experiment content.
+- `.github/workflows/deploy.yml` – automated validation and GitHub Pages deployment.
+- `validate.py` – experiment structure and quiz JSON validation.
+- `developer-template-reference/` – reference experiment template.
+
+## Developer Contribution Workflow
+
+1. Each developer receives an assigned experiment ID.
+2. The developer creates a branch using the naming convention:
+
+   `developer/<developer-id>/<experiment-id>`
+
+3. The developer uploads the experiment following the structure in `developer-template-reference`.
+4. The developer submits a Pull Request targeting `main`.
+5. GitHub Actions automatically validates the submitted experiment.
+6. The administrator reviews and merges the approved Pull Request.
+7. The website is automatically updated after the merge.
+
+## Local Preview
+
+Run a local server from the repository folder:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000` in your browser.
 
-Do not open `index.html` directly using `file://`; browsers block fetch requests to local files.
+## Experiment Requirements
 
-## GitHub setup
-1. Create/use the lab repository and push this project to `main`.
-2. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source.
-3. Protect `main` with a ruleset/branch protection rule:
-   - Require a pull request before merging.
-   - Require the `validate` workflow to pass.
-   - Restrict direct pushes to administrators.
-4. Give developers repository write access only if they need to push branches directly. Otherwise use forks and PRs.
-5. Developers submit changes through PRs; admins review and merge.
-6. A successful push/merge to `main` deploys the public mentor-facing site.
+Every experiment must follow the approved experiment template and include all required content files and simulation assets.
 
-## Preview URLs
-- Lab homepage: `https://<owner>.github.io/<repository>/`
-- Specific experiment: `https://<owner>.github.io/<repository>/?experiment=<experiment-id>`
+Refer to `CONTRIBUTING.md` for detailed submission instructions.
 
-## Pilot note
-The supplied experiment folder was named for copper-in-brass, while its simulation title and documentation identify EDTA hardness of water. The pilot folder uses `edta-hardness-of-water` based on the simulation title. Confirm this mapping before publishing.
+## Publishing
+
+The website is published through GitHub Pages using GitHub Actions. Only approved changes merged into `main` are published.
+
+**Lab:** Kinematics of Machines  
+**Organization:** VlabDevNITK
