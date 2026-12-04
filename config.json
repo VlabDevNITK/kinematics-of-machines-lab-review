@@ -1,22 +1,9 @@
 {
   "lab": {
-    "id": "chemistry",
-    "title": "Chemistry Lab",
-    "subtitle": "Virtual Labs \u2013 Experiment Review",
-    "description": "Review and test the experiments developed for the Chemistry Lab."
+    "id": "kinematics-of-machines",
+    "title": "Kinematics of Machines Lab",
+    "subtitle": "Virtual Labs – Experiment Review",
+    "description": "Review and test the experiments developed for the Kinematics of Machines Lab."
   },
-  "experiments": [
-    {
-      "id": "edta-hardness-of-water",
-      "title": "Determination of Hardness of Water Using EDTA Titration",
-      "path": "./experiments/edta-hardness-of-water",
-      "enabled": true
-    },
-    {
-  "id": "sample-experiment",
-  "title": "Sample Experiment – Developer Testing",
-  "path": "./experiments/sample-experiment",
-  "enabled": true
-}
-  ]
+  "experiments": []
 }
